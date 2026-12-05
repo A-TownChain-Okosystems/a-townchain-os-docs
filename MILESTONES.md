@@ -1,5 +1,10 @@
 # A-TownChain OS — Meilensteine v4.0
 
+> **Historischer Stand (06.07.2026), wird nicht fortgeschrieben.** Den tatsächlichen Verlauf
+> 17.05.–05.12.2026 mit Commit-, PR- und Issue-Belegen führt
+> [`docs/history/ENTWICKLER-TAGEBUCH.md`](docs/history/ENTWICKLER-TAGEBUCH.md).
+> Maschinenlesbarer Soll-Zustand: `atc-standards/registry/milestones.yaml` (ATC-M-001..008).
+
 > ⚠️ **Status-Definition (06.07.2026):** "✅ Erfuellt" bedeutet ab jetzt: Code existiert
 > UND parst fehlerfrei mit dem aktuellen ATCLang-Parser. Vorher wurde "Datei existiert"
 > mit "funktioniert" verwechselt (s. REALITY_STATUS.md). Diese Tabelle wurde entsprechend korrigiert.
