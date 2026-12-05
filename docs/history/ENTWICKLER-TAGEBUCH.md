@@ -1,0 +1,373 @@
+# Entwickler-Tagebuch — A-TownChain-Ökosystem
+
+Chronik des A-TownChain-Ökosystems vom ersten Repository am 17.05.2026 bis zum 05.12.2026. Kein Marketing-Rückblick, sondern was an welchem Tag tatsächlich passiert ist: Commits, gemergte Pull Requests, freigegebene Standards, verworfene Entscheidungen, gelöschte Repos. Jeder Eintrag ist auf ein Commit, einen PR oder ein Issue verlinkt.
+
+> **Pflege:** Dieses Dokument wird aus der GitHub-API fortgeschrieben, nicht aus Erinnerung. Neue Einträge kommen ans Ende des laufenden Monatskapitels, die Zahlen im Kopf werden bei jeder Fortschreibung neu gemessen. Es ersetzt weder die Changelogs der Repos noch `MILESTONES.md` (Stand 06.07.2026, historisch) oder `atc-standards/registry/milestones.yaml` (maschinenlesbarer Soll-Zustand).
+
+## Inhalt
+
+- [Vorgeschichte — Mai 2026 und der Genesis-Release](#vorgeschichte)
+- [Juni–August 2026 — Aufbau, Reality-Check, erster Release](#juni-august)
+- [September 2026 — Der Rebuild und die Governance-Maschine](#september)
+- [Oktober 2026 — Specs, Gates und Aufräumen](#oktober)
+- [November 2026 — Monorepo, Security, Kernel](#november)
+- [Dezember 2026 — Readiness und sieben Systeme](#dezember)
+- [Offene Fäden (Stand 05.12.2026)](#offene-faeden)
+
+## Steckbrief der Organisation
+
+| | |
+|---|---|
+| Organisation | [A-TownChain-Okosystems](https://github.com/A-TownChain-Okosystems) ("A-TownChain-Ökosystem") |
+| Erstes Repo | `a-townchain-os`, angelegt 17.05.2026 (vor der Org) |
+| Gegründet | 01.06.2026, 20:04 UTC |
+| Repositories | 33 (32 öffentlich, 1 privat), davon 7 archiviert |
+| Jüngstes Repo | `atc-toolchain`, angelegt 05.10.2026 |
+| Sprachen | Rust (Kern), TypeScript (Apps), Python (Governance-Tooling) |
+| Erster Release | `v2.0.0` "Genesis Release" am 19.05.2026 (Tag im September gelöscht) |
+| Standards | 534 in der Registry, davon 507 APPROVED und 27 CANDIDATE |
+| Letzter Commit | 04.12.2026 (`a-townchain-ecosystem`, KECS-001-Audit) |
+
+## Zahlen, gemessen am 05.12.2026
+
+| Kennzahl | Wert |
+|---|---|
+| Commits (dedupliziert) | 15.383, davon 0 aus dem Mai 2026 |
+| Aktive Tage | 103 von 203 Kalendertagen (17.05.–05.12.2026) |
+| Pull Requests | 1.096 (828 geschlossen, 268 offen) |
+| Issues | 288 (123 geschlossen, 165 offen) |
+| Releases | 3 Einträge, 2 Tags (v2.0.0 wurde gelöscht) |
+| Beteiligte Commit-Identitäten | 18, davon 11 verschiedene Aurora- und Bot-Identitäten; 12.879 der 15.383 Commits laufen auf `ShivaCoreDev` |
+
+| Monat | Commits | aktive Tage | berührte Repos | PRs geschlossen |
+|---|---|---|---|---|
+| Mai 2026 | 0 überliefert | 0 | 1 | 0 |
+| Juni 2026 | 33 | 2 | 1 | 2 |
+| Juli 2026 | 208 | 6 | 4 | 0 |
+| August 2026 | 2.782 | 10 | 4 | 0 |
+| September 2026 | 4.168 | 29 | 31 | 371 |
+| Oktober 2026 | 1.903 | 31 | 28 | 346 |
+| November 2026 | 6.263 | 23 | 19 | 107 |
+| Dezember 2026 | 26 | 2 | 2 | 2 |
+
+<a id="wo-wir-stehen"></a>
+
+## Wo wir am 05.12.2026 stehen
+
+Das Ökosystem ist von über hundert Einzelrepos über eine 8-Repo-Rebuild-Struktur zu einem Monorepo (`a-townchain`) mit 26 aufgelösten Quell-Repos zusammengewachsen; 124 Alt-Repos wurden am 06.09. gelöscht, nachdem ihre Originale gesichert waren. Der Kernel lebt seit 14.11. allein in `globus-os`, die Sprache in `atclang`, die Governance in `atc-standards` (534 Standards), die Integration in `a-townchain-ecosystem`. Die letzten zehn Tage waren keine Feature-Tage: Readiness-Audit, Blocker-Register, Schnittstellen-Audits, und seit dem 04.12. Ruhe auf allen Hauptzweigen. Seit dem 19.11. ist die CI-Verifikation auf Owner-Entscheid ausgesetzt, und der jüngste Audit vom 01.12. hat gegen alle 33 Repos gemessen statt gegen die Annahme.
+
+<a id="vorgeschichte"></a>
+
+## Vorgeschichte — Mai 2026 und der Genesis-Release
+
+Die Organisation entsteht am 01.06.2026, aber ihre Geschichte beginnt zwei Wochen früher, in einem einzelnen Repository ohne Org. Diese Vorgeschichte ist auffällig dünn und auffällig laut zugleich: null überlieferte Commits, dafür 19 Issues an zwei Tagen und ein Release.
+
+### 17.05.2026 — das erste Repo
+
+`a-townchain-os` wird angelegt, heute das älteste Repository der Organisation. Es ist zu diesem Zeitpunkt kein Org-Repo, sondern ein privates Projekt: eine Blockchain mit Token, Explorer und einem Spiel namens Shivamon.
+
+### 18.–19.05.2026 — 19 Issues in 48 Stunden
+
+Innerhalb von zwei Tagen entsteht der komplette Gründungs-Backlog als Issues #1 bis #19, alle mit Emoji-Präfix und alle innerhalb weniger Wochen geschlossen:
+
+- **Kette und Verträge:** [Smart-Contract-Implementierung, ATC Token Standards (#1)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/1), [Governance Contract ATC-9900 für DAO-Voting (#9)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/9), [Solidity Smart Contracts on-chain (#12)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/12), [Cross-Chain Bridge ATC ↔ EVM (#10)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/10), [ECDSA-Signatur für TX-Autorisierung (#6)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/6).
+- **Netzwerk:** der komplette Testnet-Stack in sechs Issues, von [Bootstrap Node (#14)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/14) über [Block Propagation (#15)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/15), [Initial Sync (#16)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/16), [Longest-Chain-Rule (#17)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/17) und [Monitoring (#19)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/19) bis [Docker Compose mit fünf Nodes (#18)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/18).
+- **Produkt:** [Shivamon Battle UI (#3)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/3), [Breeding Gen 2 (#11)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/11), [ATC Marketplace (#13)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/13), [Gemini-AI-Chat im Dashboard (#2)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/2), [Explorer (#5)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/5), [NFT-Persistenz in SQLite (#4)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/4), [Build-System für EXE/AppImage (#7)](https://github.com/A-TownChain-Okosystems/a-townchain-os/issues/7).
+
+Das ist der Stand eines Wochenendprojekts mit großem Anspruch: Solidity, EVM-Bridge, DAO, Spiel und Testnet gleichzeitig.
+
+### 19.05.2026, 19:36 UTC — der Genesis-Release
+
+`v2.0.0` erscheint mit dem Titel "🌌 A-TownChain OS v2.0.0 — Genesis Release". Es ist der erste Release der späteren Organisation und der einzige aus dieser Phase.
+
+**Der Tag existiert nicht mehr.** Beim Aufräumen im September wird v2.0.0 gelöscht (Issue #97, Tag-Bereinigung nach der Rebuild-Entscheidung). Der Release-Eintrag auf GitHub ist geblieben, das Tag ist weg: [github.com/A-TownChain-Okosystems/a-townchain-os/releases](https://github.com/A-TownChain-Okosystems/a-townchain-os/releases).
+
+### Warum hier kein einziger Commit steht
+
+Die Commit-Historie dieser Wochen ist nicht überliefert. `a-townchain-os` wird am 06.09.2026 geleert (AD-018, Gesamtstand in den Vault) und am 08.11.2026 neu befüllt; die ältesten heute erreichbaren Commits des Repos datieren auf den 06.07.2026. Was von der Vorgeschichte bleibt, sind drei Dinge: das Anlagedatum 17.05., die 19 Issues mit ihren Titeln und Schließdaten, und der Release-Eintrag vom 19.05. Ein Tagebuch, das an dieser Stelle Commits zitieren würde, würde erfinden.
+
+### 01.06.2026, 20:04 UTC — die Organisation entsteht
+
+`A-TownChain-Okosystems` wird angelegt, mit `a-townchain-os` als erster Bewohnerin. Der erste Commit, der die Gründungsphase überlebt hat, kommt am [09.06. mit ATCLang](https://github.com/A-TownChain-Okosystems/atclang/commit/98381e0e). Dazwischen liegt eine Woche ohne überlieferte Spur.
+
+### Was von dieser Woche übrig blieb
+
+Fast nichts blieb wörtlich, aber vieles strukturell. Die Solidity-Verträge aus #12 und die EVM-Bridge aus #10 werden später durch AD-006 und AD-007 überholt: ATCLang für alles, keine EVM-Kette. Aus Shivamon wird am 06.09. Genesis Chronicles (AD-025). Aus dem Testnet-Backlog wird der Kernel-Rebuild. Und das Muster, das sich am 18.05. zum ersten Mal zeigt, bleibt bis heute: erst ein komplettes Issue-Register, dann die Frage, was davon tatsächlich existiert. Genau diese Frage löst im Juli der Reality-Check aus.
+
+Weiter: [Juni–August 2026 — Aufbau, Reality-Check, erster Release](#juni-august)
+<a id="juni-august"></a>
+
+## Juni–August 2026 — Aufbau, Reality-Check, erster Release
+
+Zurück: [Vorgeschichte — Mai 2026](#vorgeschichte)
+
+Drei Monate, in denen aus einer Handvoll Repos eine Organisation wurde. Juni und Juli sind dünn (33 und 208 Commits, an acht Tagen insgesamt), August explodiert auf 2.782 Commits an zehn Tagen. Der Bogen: erst Sprache bauen, dann den eigenen Fortschritt ehrlich messen, dann alles in ein Release zwingen.
+
+### Juni 2026
+
+**01.06.2026** — Die Organisation `A-TownChain-Okosystems` wird angelegt. Sie erbt ein Repo, das schon zwei Wochen älter ist: `a-townchain-os` vom 17.05.2026, samt Genesis-Release vom 19.05. (der Tag wurde im September gelöscht, siehe [Vorgeschichte](#vorgeschichte)).
+
+**09.06.2026** — Der eigentliche Startschuss: `atclang` wird angelegt, 32 Commits an einem Tag. Die Standardbibliothek steht als [stdlib v0.3.0 mit Blockchain-Builtins, ATC-Types und Error-Hierarchie](https://github.com/A-TownChain-Okosystems/atclang/commit/98381e0e), die [README v2.0.0 verlinkt erstmals das ganze Ökosystem](https://github.com/A-TownChain-Okosystems/atclang/commit/7a52d8d3) über die Schichten L2–L4. Im selben Lauf entstehen `ATCLANG_SPEC.md` als erste Spezifikationsdatei und ein Beispielprogramm `programs/governance.atc`, dazu eine konsolidierte `requirements.txt` für das ganze Ökosystem. Die Sprache beginnt also nicht mit einem Compiler, sondern mit Spezifikation und Beispiel.
+
+Danach passiert im Juni nichts mehr. 33 Commits an zwei Tagen, ein Repo, ein Release im Vormonat: Die Org existiert, aber sie arbeitet noch nicht.
+
+### Juli 2026 — der Reality-Check
+
+Sechs Arbeitstage, 208 Commits, vier Repos. Der Juli ist der Monat, in dem das Projekt aufgehört hat, sich selbst zu glauben.
+
+**06.07.2026** — Der wichtigste Commit des Monats ist eine Rücknahme: [AD-004, Chain-ID 9000 ist NICHT final](https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/e39bb80f). Die 9000 war ein Platzhalter und kollidierte mit der Evmos-Testnet-ID. Im selben Zug entsteht [REALITY_STATUS.md](https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/3fd57758) mit korrigierten Meilensteinen.
+
+**07.07.2026** — 106 Commits. AD-008 klärt, dass es zwei komplementäre Kernel-Implementierungen gibt. `AGENT_COORDINATION.md` dokumentiert einen Agenten forensisch und deckt eine Kollision zwischen zwei Agenten auf, der erste Hinweis auf das Problem, das später zur Zwei-Aurora-Realität wird.
+
+**08.07.2026** — Zwei Konsolidierungen: [AD-009 macht `atclang/ATCLANG_SPEC.md` v1.0.0 zur einzigen Quelle](https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/ede5bc9f) und degradiert vier Duplikate zu Redirect-Stubs; [AD-010 repariert die Whitepaper-Links auf ATCLang](https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/04836c5e) und stellt fest, dass der Prosatext immer noch Solidity beschreibt. 148 von 149 kaputten Links in 1.404 Dateien werden in dieser Welle repariert.
+
+### August 2026 — Kernel-Sprints und der Release
+
+Zehn Arbeitstage, 2.782 Commits. Zwei Bewegungen laufen parallel: der Kernel wächst sprintweise, und am Monatsanfang wird alles zu einem Release verdichtet.
+
+**02.08.2026** — 128 Commits, der Auftakt der K-Sprint-Serie: alles Rust-Meilensteine mit Testergebnissen im Commit-Titel. Knowledge Graph 99/99, Ed25519 81/81, DID + RCT 72/72, IPC 40/40, DA-HEFT-Scheduler 28/28. Das Muster "Milestone nur mit Testzahl" setzt sich hier fest und bleibt.
+
+**03.08.2026** — 290 Commits, und der ehrlichste Tag des Monats: Ein Sprint-Audit korrigiert die Statusdateien auf die tatsächliche Code-Realität. Der Parser schafft 197 von 198 Dateien (99 Prozent) und bekommt 14 neue Syntax-Features, während die Testsuite bei **0 grün** steht (zehn Collation-Errors). Die Sprint-Prozente werden entsprechend nach unten korrigiert, ATC-97 (Agent Interaction Protocol) bekommt einen ersten Spezifikationsentwurf, 15 überholte ATCLang-Dateien wandern ins Archiv.
+
+#### Die K-Sprint-Serie
+
+Zwischen 02.08. und 06.08. laufen die Kernel-Sprints K1 bis K50 durch `atc-shivacore` und `a-townchain-os`, jeder mit eigenem Umfang und eigener Testzahl. Der Höhepunkt ist Sprint 49.
+
+**04.08.2026** — Der Doppelschlag: [K49 Module Verification & Signing mit 2.091 Rust-Tests](https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/4edd0832) und [K50 Filesystem Journaling, 1.161 Zeilen, 55 Tests](https://github.com/A-TownChain-Okosystems/atc-shivacore/commit/382f30d3). Am selben Tag erscheint `v1.0.0` mit dem Titel "24 Repos → 1 Software".
+
+**05.08.2026** — 1.294 Commits an einem Tag, der größte Tag des Monats, und inhaltlich ein Aufräumtag: [die Naming-Konventionen werden org-weit vereinheitlicht](https://github.com/A-TownChain-Okosystems/atclang/commit/d6aecbb8) (`ShivaCoreDev` → `A-TownChain-Okosystems`, `shivaos-kernel` → `atc-kernel`, `franchise-factory` → `atc-franchise`), dazu [ARCHITECTURE_TREES, FILE_NAMING_CONVENTIONS und ein Vollständigkeits-Audit über alle 36 Repos](https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/5116b27d). Das 36-Repo-Ökosystem ist an diesem Tag dokumentarisch geschlossen.
+
+**06.08.2026** — 723 Commits. Datei-Platzierung wird korrigiert, fehlende Dateien aus dem Monorepo nachgezogen, Legacy-Referenzen bereinigt (`ATS-LIC`→`ATC-LIC`, `KIP`→`ATC-96`, `AIP`→`ATC-97`). Ein Architektur-Baum entsteht.
+
+**07.08.2026** — Der Master-Komponenten-Plan zählt 816 Komponenten über 50 Repos; zwei Tage später steht er bei 954 Komponenten und 62 Code-Repos, weil Aurora, Genesis und GlobusOS dazukommen. Die Organisation wächst in dieser Woche schneller, als die Dokumentation hinterherkommt.
+
+**08.08.2026** — Der ATCLang-Parser bekommt v0.3 mit 37 Fixes und 100 Prozent Parse-Abdeckung, einen Tag nach dem ehrlichen "0 grün"-Befund vom 03.08.
+
+**09.08.2026** — `kai-os-wiki` wird in das Docs-Repo migriert (Manifest plus Archiv), der erste von mehreren Wiki-Umzügen. Am 30.08. folgen Bytecode-ABI-Tests, danach wird es bis September still.
+
+### Was am Ende dieser drei Monate stand
+
+Ein Ökosystem mit bis zu 62 Repos (Stand 09.08.), 36 davon dokumentarisch geschlossen, einem Release, einem Sprachkern mit Testzahlen und einer Liste unangenehmer Wahrheiten (AD-004, AD-008, AD-010). Der nächste Monat hat dann fast alles davon wieder eingerissen.
+
+Weiter: [September 2026 — Der Rebuild und die Governance-Maschine](#september)
+<a id="september"></a>
+
+## September 2026 — Der Rebuild und die Governance-Maschine
+
+4.168 Commits an 29 von 30 Tagen, 371 gemergte Pull Requests, 31 berührte Repos. Der September ist der Monat, in dem das Projekt seine eigene Struktur weggeworfen und neu aufgebaut hat, und in dem zum ersten Mal eine Maschine die Einhaltung der Regeln prüft statt ein Mensch.
+
+### 06.09.2026 — der Schnitt
+
+Der radikalste Tag der Org-Geschichte. [AD-016 löscht 124 Alt-Repos und hinterlässt eine 8-Repo-Organisation](https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/7e09c498); vorher werden [die Originale aller 124 Repos gesichert](https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/53a6a41b). Parallel gründen sich die Produkt-Repos aus dem Monorepo aus: [globus-os](https://github.com/A-TownChain-Okosystems/globus-os/commit/218d01b4), [aurora-ai](https://github.com/A-TownChain-Okosystems/aurora-ai/commit/35caca7b), [genesis-engine](https://github.com/A-TownChain-Okosystems/genesis-engine/commit/b778b1c8) und [atc-shivacore als eigenständiger Kernel](https://github.com/A-TownChain-Okosystems/atc-shivacore/commit/34c57800). Das Monorepo wird [geleert, der Gesamtstand wandert in den Vault](https://github.com/A-TownChain-Okosystems/a-townchain-os/commit/b674484b).
+
+Dazu ein Bündel Entscheidungen, das den Rest des Jahres bestimmt:
+
+- [AD-021: ATCLang wird Rust-first, Python nur noch Referenz](https://github.com/A-TownChain-Okosystems/atclang/commit/74815381) mit Dual-Stack-Differentialtest.
+- [AD-022: Architecture Baseline v1.0, Rust Canonical Core plus Python Reference/Tooling](https://github.com/A-TownChain-Okosystems/atclang/commit/a7e1bd46).
+- AD-023: der Mainnet-Termin 15.09. wird aufgehoben. Kein Datum mehr, Qualität entscheidet.
+- AD-025: das Spiel "Shivamon" heißt ab jetzt "Genesis Chronicles".
+
+### 07.09.2026 — Governance wird ein Repo mit Release
+
+`atc-standards` wird zum Governance Root. [ATC-STD-000 v1.1.0 wird APPROVED](https://github.com/A-TownChain-Okosystems/atc-standards/commit/8fccc74b), das Repo bekommt Branch-Protection, ein immutable Tag-Ruleset und den [Release v1.1.0 "ATC Governance Root"](https://github.com/A-TownChain-Okosystems/atc-standards/releases). [AD-045 etabliert den ZKP-Layer mit der Standard-Serie ZKP-001…010](https://github.com/A-TownChain-Okosystems/atc-standards/commit/7c12d1a4) als sieben Crates in `atc-zkp`. Das [AGENT_MANIFEST v3.1.6 wird auf alle 26 Repos gerollt](https://github.com/A-TownChain-Okosystems/atc-standards/commit/a7378a33) (vorher lag es in zwei Hubs). Und [AD-047 löscht 416 ungenutzte Legacy-Dateien](https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/44f4ef63), darunter 14 verwaiste Module ohne Nachfolge-Repo.
+
+### 08.09.2026 — der Pivot
+
+Der Re-Audit AUD-2026-0002 endet mit AMBER und P0 = 0. Die Owner-Weisung danach ist der eigentliche Einschnitt: weg von "Standards erstellen", hin zu "implementieren, testen, erzwingen, cross-repo beweisen". SCR-0048 klassifiziert in derselben Woche alle 431 Standards mit Implementierungsstatus und Evidence. Kein Status ohne Beleg wird zur Regel.
+
+### 09.09.2026 — die Control Plane
+
+Ein einziger Tag bringt SCR-0063 bis SCR-0067: die Organization Governance Control Plane mit [repo-lokalen `policies.yaml`](https://github.com/A-TownChain-Okosystems/atc-standards/commit/fe45e233), SSOT-Matrix, Authorization-Matrix, Drift Detection, [Phase 1 komplett mit 20/20 Tests und `enforce_admins=true` auf dem Hub](https://github.com/A-TownChain-Okosystems/atc-standards/commit/13c46a60). Ab hier laufen Governance-Änderungen am `.github`-Hub über PR und Review, auch für die Agenten selbst.
+
+### 10.–13.09.2026 — Freigabewelle und Adoption
+
+**10.09.** ist mit 527 Commits der dritte große Tag: [§9-Sammelfreigabe, 38 CANDIDATE-Standards werden APPROVED](https://github.com/A-TownChain-Okosystems/atc-standards/commit/e122d406), und [ATC-STD-100 v2.0.0 definiert die Spracharchitektur L0–L8](https://github.com/A-TownChain-Okosystems/atc-standards/commit/8b9bc5ba). **11.09.** folgt die Freigabe von ATC-STD-ENG-001, die Registry steht bei 436 APPROVED. **12./13.09.** adoptieren `atc-ide` und die Genesis Franchise Factory ihre Registry-Einträge, die generierten Views (README, STATUS, AGENT_MANIFEST, registry.lock) werden über 29 und dann 30 Repos neu erzeugt.
+
+### 14.–24.09.2026 — Gates statt Prosa
+
+**14.09.** Ein Live-Konformitäts-Gate über 26 Repos kommt in die CI, dazu SCR-0125 (familien-spezifische Standard-IDs) und SCR-0126 (Determinism-Gate-Remediation). **17.09.** entsteht `a-townchain-ecosystem` als Integrations- und Evidence-Control-Plane. **18.09.** ist mit 830 Commits der zweitgrößte Tag des Monats und komplett CI-Härtung: clippy, rustfmt, ein leerer PoH-Chain wird als ungültig abgewiesen, der AI-Studio-Build bekommt jsdom. **19.09.** [SCR-0128 bringt ATCLang-Welle 3, Kontrollstrukturen](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/323c73e0). **20.09.** Control-Plane-Panels und Hackathon-E2E-Fixes. **24.09.** der Ecosystem-G1-G9-Audit-Contract, der die Prüfungen der nächsten zwei Monate vorzeichnet.
+
+### Was am Ende des Monats stand
+
+Eine Organisation mit 30 registrierten Repos, einer Registry mit 436 freigegebenen Standards, einem Governance-Hub mit erzwungenen Regeln und einer Integrations-Control-Plane. 124 Repos waren weg, dafür gab es zum ersten Mal so etwas wie eine Verfassung mit Durchsetzung.
+
+Weiter: [Oktober 2026 — Specs, Gates und Aufräumen](#oktober)
+<a id="oktober"></a>
+
+## Oktober 2026 — Specs, Gates und Aufräumen
+
+1.903 Commits, 31 von 31 Tagen aktiv, 346 gemergte PRs. Aber die Verteilung ist ungleich: die erste Monatshälfte arbeitet mit 100 bis 250 Commits pro Tag, die zweite fällt auf 1 bis 48. Der Oktober ist der Monat, in dem das Ökosystem anfängt, sich selbst zu katalogisieren, und in dem zum ersten Mal Repos sterben, ohne dass Code verloren geht.
+
+### 02.10.2026 — Sicherheit im Compiler, Aurora wird lokal
+
+242 Commits. [Der ATCLang-Artefakt-Decoder bekommt harte Allokationsgrenzen](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/5d015212), die CLI läuft danach nur noch über verifizierte Artefakte. Dazu ein deterministischer Grafik-KI-Planer und der Aurora-Lokalisierungskern: die ersten echten Produktbausteine seit Wochen.
+
+### 03.10.2026 — Kernel-Specs werden normativ
+
+[SC-002 Scheduler & Scheduling-Domains wird FROZEN](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/3d5a2607), mit Entscheidungsprotokoll SC-DEC-G…J und Owner-Freigabe. Direkt danach gehen SC-003 (IPC & Endpoints) und SC-004 (Syscall-Interface/ABI) in DRAFT_REVIEW. Die Kernel-Spezifikation ist damit keine Sammlung von Notizen mehr, sondern eine eingefrorene Grundlage, auf die sich `globus-os` berufen kann.
+
+### 04.–05.10.2026 — CI wird fail-closed
+
+[PR-Workflows werden an den exakten Head-SHA gebunden](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/ee546dee), ein Evidence-Binding-Workflow kommt dazu, unabhängige Audits werden vom Kern-Testlauf entkoppelt. Ab hier gilt: ein grüner Lauf ohne SHA-Bindung zählt nicht als Nachweis.
+
+### 06.10.2026 — die erste grüne Rust-Testsuite
+
+[Die `atc-core`-Testsuite kompiliert und läuft erstmals: 53/53 grün](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/66446e8b), nachdem E0614- und E0308-Fehler in `bytecode.rs` behoben sind. Klingt klein, ist es nicht: vorher gab es für den Kern keinen belastbaren Testlauf.
+
+### 07.10.2026 — 13 Komponenten ins Monorepo, 7 Repos archiviert
+
+[SCR-0127 zieht 13 Blockchain-Komponenten per Subtree mit voller Historie in `a-townchain/components/`](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/232fa3f5). Ergebnis, ausdrücklich dokumentiert: 7 Repos ARCHIVE, 6 FREEZE, 0 DELETE. Explorer, Indexer, Interop, Mining, Oracle, Storage und Wallet werden archiviert; Node, Algorithm, VM, Contracts, SDK und ZKP eingefroren. Der Monorepo ist ab jetzt der kanonische Ort, die Quellrepos bekommen keine Feature-Änderungen mehr.
+
+### 10.–13.10.2026 — Inventar und Duplikate
+
+**10.10.** [Exakte HEAD- und Tree-SHAs für alle 33 Repositories werden festgehalten](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/e51777db), dazu ein Integrations-Inventar-Gate. **12.10.** entsteht die ARR-Lifecycle-Registry mit eigenem Schema und Authority-Grenzen. **13.10.** [vergleicht ein Audit Duplikate auf Blob-Ebene](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/6146429f) und dokumentiert den VM-Konsumenten- und Konsens-SSOT-Konflikt.
+
+### 14.–18.10.2026 — der Katalog
+
+Die Layer-Registry bekommt Struktur: **15.10.** werden [L1 Boot/Firmware/Hardware-Abstraction](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/a1b70db6) und L2 ShivaCore-Kernel/TCB als Verträge definiert, L0-Verträge auf IMPLEMENTED mit Test-Evidenz am gebundenen SHA gehoben. **16.10.** bekommt die Master-Architektur ein CI-Gate. **17.10.** entsteht die [Delivery-Registry mit JSON Schema](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/bccd7ab7) und fail-closed Validator. **18.10.** lernt der ATCLang-Parser [native Contract-Deklarationen](https://github.com/A-TownChain-Okosystems/atclang/commit/c84862e1). Das Ziel ist ein Katalog L0–L9 plus X0–X36, in dem jede Komponente, jede Funktion und jede Zuständigkeit genau einen Eintrag hat (Issues #132, #136–#191).
+
+### 19.–26.10.2026 — Aurora, Rollup, sieben Systeme
+
+**19.10.** entsteht die ATC-L2-Rollup-Phase-0-Evidenzmatrix. **20.10.** kartiert `aurora-ai` seinen Funktionsumfang gegen ChatGPT-vergleichbare Domänen, mit exakter Head-Evidenz. **21.–22.10.** wird der Zielzustand-Katalog L0–L9/X0–X36 mit der Ist-Layer-Registry versöhnt, dazu Competitive-Monitoring mit reproduzierbaren Snapshots. **26.10.** [kommt der erste Sieben-System-Review mit Authority-Grenzen](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/69cc2485) und einer Quellinventur.
+
+### 27.–31.10.2026 — leise Tage
+
+Zwischen 1 und 5 Commits pro Tag, überwiegend der Knowledge-Index. Ein Lexer-Regressionstest für eckige Klammern, ein Multi-Node-E2E ohne Sampled-Height-Race, eine Interpreter-Acceptance-Suite für die IDE, und am 31.10. SCR-0141 zur Architektur-Abstimmung. Der Monat endet mit Vorarbeit statt mit Vollendung.
+
+### Was am Ende des Monats stand
+
+Ein Monorepo mit 13 migrierten Komponenten, sechs eingefrorene und sieben archivierte Repos, eine eingefrorene Kernel-Spec, eine SHA-gebundene CI, ein Delivery-Registry-Schema und ein Katalog, der Anspruch auf Vollständigkeit erhebt. Die Frage, ob dieser Anspruch stimmt, beantwortet der November.
+
+Weiter: [November 2026 — Monorepo, Security, Kernel](#november)
+<a id="november"></a>
+
+## November 2026 — Monorepo, Security, Kernel
+
+6.263 Commits, 23 aktive Tage, 107 gemergte PRs. Der volumenstärkste Monat, und gleichzeitig der Monat mit dem meisten Stillstand am Ende: nach dem 26.11. fällt der Hauptzweig für fünf Tage aus. Zwei Dinge passieren hier gleichzeitig: die Organisation zieht physisch in ein einziges Repo um, und die Sicherheitsarbeit holt auf.
+
+### 05.–07.11.2026 — Security-Assessment und P0-Register
+
+**05.11.** Ein Security-Assessment findet Abhängigkeitsprobleme und räumt sie ab: [`ecdsa` wird durch `cryptography` ersetzt](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/ca6d6bd7) (Minerva-Timing-Angriff, ungenutzte Abhängigkeit), dompurify, undici, body-parser, vite und re2js werden auf gepatchte Versionen gehoben. **07.11.** entsteht das [P0-Findings-Register zum Audit vom 05.11.](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/8c17dce0), und zu jedem Befund ein Reproduktionstest: Validator (Hash-Signatur mit Klartext-Passwort), Oracle (VALID-Präfix im Mock-Verifier), Wallet (DID-Bindung und Key-Width). Befund ohne Repro zählt nicht, Gegenprobe ohne Test auch nicht.
+
+### 08.11.2026 — der Umzug
+
+Der größte Tag der Org-Geschichte: 3.609 Commits. Alle Org-Repos werden physisch in `a-townchain` zusammengeführt, der [Monorepo wird als SSOT festgehalten](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/96d2783d), 26 Quell-Repos werden aufgelöst. Ziel-Layout: `components/`, `apps/`, `kernel/`, `ai/`, `tooling/`, `standards/`, `docs/`, `ecosystem/`. Am Ende liegt die [vollständige Dateiliste des Monorepos](https://github.com/A-TownChain-Okosystems/a-townchain/commit/1ba68a22) im Register. Wichtig für die Lesart der Zahlen: ein großer Teil dieser Commits ist importierte Historie, nicht Arbeit vom 08.11.
+
+### 09.–14.11.2026 — Spiegel, Register, Gates
+
+**09.–11.11.** laufen die Mirror-Syncs. Regel: "Kanon gewinnt, Waisen im Hub gesichert". `sync_modules.py` wird funktionsfähig (Scope D1, kein Löschen), am 10.11. steht der [FILE_REGISTER_INDEX mit 11.908 Dateien](https://github.com/A-TownChain-Okosystems/a-townchain/commit/d8f1d278). **12.11.** wird das [E1-Gate fail-closed](https://github.com/A-TownChain-Okosystems/a-townchain/commit/d5e5e53c): ATCLang-Dokumente, die nicht zum Code passen, blockieren den Lauf. **13.11.** entsteht die [BC-001-Opcode-SSOT mit Drift-Tests](https://github.com/A-TownChain-Okosystems/a-townchain/commit/a02b1f24), abgeleitet aus der Spezifikation, mit 16 `.ops`-Namen im Einzelrepo. **14.11.** wird der ShivaCore-Kernel aus dem Integrations-Repo entfernt; alleinige Quelle ist ab jetzt `globus-os/modules/atc-shivacore/kernel`. Ein Tag mit 808 Commits, überwiegend Mirror-Nachzug.
+
+### 15.–17.11.2026 — der ehrlichste Befund des Monats
+
+**15.11.** bekommt `globus-os` einen [Syscall-ABI-Contract (SHIVACORE-SYSCALL-ABI-001)](https://github.com/A-TownChain-Okosystems/globus-os/commit/2285c9ae) und eine Entscheidungsvorlage E-1 bis E-7. **16.11.** entsteht das [org-weite Blocker-Register ATC-BLOCKER-REGISTER-001 mit 15 Blockern](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/04a00e21), jeder mit Gate- und SHA-Bezug. Am selben Tag liefert der [R-2-Protection-Audit ein unangenehmes Ergebnis: nur 4 von 26 aktiven Repos haben erzwungene Gates](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/81b8b210). **17.11.** wird ATC-ARCH-002 (Desktop-Schicht) nach §18 in v1.0.0 freigegeben, der FILE_REGISTER von `atc-standards` von 828 auf 2.160 Dateien neu erzeugt, und der ATC-STD-000-Pin auf v1.3.1 über die Repos gezogen.
+
+### 18.–20.11.2026 — Reifegrad, Fehlerwelle, Aussetzung
+
+**18.11.** erscheint der [org-weite technische Reifegradbericht (SCR-0144)](https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/35aa1492). Am selben Tag läuft die Fehlerwelle SCR-0148 (PR #118): acht Fehler behoben, Build-Tooling aus den Produktionsabhängigkeiten nach `devDependencies` verschoben, danach 0 critical und 0 high in allen 13 Live-Paketen, Dependabot critical von 11 auf 5. **19.11.** wird die [CI-Verifikation auf Owner-Entscheid ausgesetzt](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/4bd35060). **20.11.** wird die Supply-Obergrenze in den Modul-Kopien von 21 Mio auf 360 Mio vereinheitlicht (atc-contracts PR #16) und drei importierte Pakete aus dem Workspace ausgeschlossen.
+
+### 22.–26.11.2026 — der Kernel arbeitet
+
+`globus-os` ist in dieser Woche das einzige Repo mit echter Tiefe. **22.11.** kommt ein [Seitenrahmen-Allokator für DMA-Puffer](https://github.com/A-TownChain-Okosystems/globus-os/commit/2065bded), MMIO-Registerfenster als NVMe-Backend und ein [Fix, damit abgeholte NVMe-Kommandos abschließbar bleiben](https://github.com/A-TownChain-Okosystems/globus-os/commit/43218062), jeweils mit durchgehendem Pfadtest. **23.11.** folgen das GlobusOS-Integration-Audit und das Interface- und Lifecycle-Audit INT-001 bis INT-012. **26.11.** wird die Boot-Baseline gehärtet: [BIOS-Acceptance-Gates, Hardware-Qualifikationsmatrix](https://github.com/A-TownChain-Okosystems/globus-os/commit/6e975ed9) und [unverifizierte CPUs kommen nicht mehr in den Online-Zustand](https://github.com/A-TownChain-Okosystems/globus-os/commit/d0eabd99).
+
+### 27.–30.11.2026 — fünf stille Tage
+
+Auf dem Hauptzweig passiert nichts mehr. Was läuft, läuft als offene Pull Requests: das strategische KECS-Reverse-Engineering-Dossier (#257), die GitHub-Rollout-Controls (#259), die ATC-L2-Master-Architektur (#260) und der KAI-Transformation-Plan (#261). 268 Pull Requests stehen am Monatsende offen. Das ist kein Zufall, sondern die Folge der CI-Aussetzung vom 19.11.
+
+### Was am Ende des Monats stand
+
+Ein Monorepo als einziger Wahrheitsort, ein Blocker-Register mit 15 Einträgen, ein P0-Findings-Register mit Repro-Tests, ein Kernel, der DMA, NVMe und SMP versteht, und eine Organisation, die weiß, dass nur 4 von 26 Repos ihre eigenen Regeln erzwingen. Der Dezember beginnt deshalb nicht mit Features, sondern mit einer Messung.
+
+Weiter: [Dezember 2026 — Readiness und sieben Systeme](#dezember)
+<a id="dezember"></a>
+
+## Dezember 2026 — Readiness und sieben Systeme
+
+26 Commits an zwei Tagen. Der Dezember beginnt nicht mit Code, sondern mit einer Messung, und danach wird es still. Das ist kein Ausfall, sondern das Ergebnis einer Entscheidung vom 19.11.: erst messen, dann wieder bauen.
+
+### 01.12.2026 — der Readiness-Audit
+
+Der wichtigste Eintrag des Monats ist ein Audit, kein Feature. [KAI-ORG-REPOSITORY-READINESS-AUDIT-001 wird als Live-Messung gegen alle 33 Repositories gefahren](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/f2220c0b), mit [maschinenlesbarer Evidenz: HEAD-SHAs, Run-IDs, Jobzahlen](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/bc91f580), Messzeitpunkt in UTC und Ortszeit getrennt ausgewiesen. Bemerkenswert ist die Korrektur im selben Zug: eine vorherige Fassung hatte den Messzeitpunkt in Ortszeit geführt und wurde nachträglich richtiggestellt.
+
+Am selben Tag wird die Architektur auf sieben Systeme ausgerichtet: [Abhängigkeiten kartiert](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/868cbf83), [Acceptance-Kriterien für alle sieben definiert](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/26d99e31), Roadmap und KAI-Fertigstellungsplan entsprechend umgebaut. Aus einem Repo-Konglomerat wird damit eine überschaubare Landkarte.
+
+`globus-os` liefert zur selben Stunde den ehrlichsten Stand des Tages: CI-Evidenz auf `0cde7d5d` mit **7 von 8 grünen Jobs** und einem roten `cargo-audit` (RUSTSEC-2026-0620). Parallel wird die Capability-Rechte-SSOT entschieden (E-1 Fassung 2: u16, MANAGE/SPAWN/AUDIT/SIGN), E-1 Fassung 1 ausdrücklich als verworfen markiert, und der Prüfbericht zu E-2 SpawnProcess mit Gates G1–G5 abgeschlossen. 1.892 Tests in 34 Suiten sind zu diesem Zeitpunkt grün.
+
+### 02.–03.12.2026 — keine Commits
+
+Zwei Tage ohne Commit auf einem Hauptzweig. Nach 6.263 Commits im November ist das der Gegenpol, nicht der Fehler.
+
+### 04.12.2026 — Sekundärquellen
+
+[KECS-001 legt einen Audit der sekundären Repository-Quellen vor](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/e6273106): Wo liegen Kopien, die nicht kanonisch sind, und welche davon werden noch benutzt? Der letzte Commit vor Redaktionsschluss dieses Tagebuchs.
+
+### 05.12.2026 — Stand jetzt
+
+Zwei aktive Tage, 26 Commits, keine neue Veröffentlichung. Die Organisation ist mit 33 Repos, 534 Standards und einem Monorepo technisch weiter als im August, aber der letzte Release liegt drei Monate zurück (07.09.), und 268 Pull Requests warten. Der Dezember ist bisher ein Monat des Aufräumens der eigenen Bilanz.
+
+Weiter: [Offene Fäden (Stand 05.12.2026)](#offene-faeden)
+<a id="offene-faeden"></a>
+
+## Offene Fäden (Stand 05.12.2026)
+
+Ein Tagebuch, das nur Erledigtes notiert, ist ein Werbeprospekt. Das hier ist der Gegencheck: was am 05.12.2026 nachweislich offen ist.
+
+### Zahlen
+
+| | |
+|---|---|
+| Offene Issues | 165 von 288 |
+| Offene Pull Requests | 268 von 1.096 |
+| Standards ohne Freigabe | 27 CANDIDATE von 534 |
+| Releases | 3 Einträge, aber nur 2 Tags: `v2.0.0` (Genesis, 19.05.2026) wurde im September gelöscht, letzter Release 07.09.2026 |
+| Repos mit erzwungenen Branch-Gates | 4 von 26 (Messung 16.11.2026) |
+
+### Die P0-Kette
+
+- [`a-townchain-ecosystem` #204](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/issues/204): normative Verträge für Identität, Compute-Job, Attestation, Policy und Transaktion fehlen.
+- [`a-townchain-ecosystem` #205](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/issues/205): Aurora-Agentenidentität, Revocation und Task-Lifecycle überleben keinen Neustart.
+- [`a-townchain-ecosystem` #206](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/issues/206): Delivery-Evidenz muss an exakte Source-SHAs und Workflow-Runs gebunden werden.
+- [`a-townchain` #125](https://github.com/A-TownChain-Okosystems/a-townchain/issues/125): die kanonische L1-Kette Transaktion → State ist nicht wiederhergestellt.
+- [`a-townchain` #132](https://github.com/A-TownChain-Okosystems/a-townchain/issues/132): generationsspezifisches Opcode-Decoding ist nicht fail-closed.
+- [`a-townchain` #31](https://github.com/A-TownChain-Okosystems/a-townchain/issues/31): Krypto-Vertrag (secp256k1/Ed25519) ist nicht abgestimmt.
+- [`atc-standards` #142](https://github.com/A-TownChain-Okosystems/atc-standards/issues/142): Ownership-Konflikt beim ShivaCore-Kernel in der Registry.
+
+### Die großen laufenden Programme
+
+- [`#266`](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/issues/266) KECS-001: org-weiter Repository-Audit aus dem Live-Census, Work Package 01.
+- [`#263`](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/issues/263) KAI Fassung 2: funktionale Konformität, Hardware-Blocker, ATCFS-Layer-Audit.
+- [`#256`](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/issues/256) KAI-OS Unified Build über sechs Ziele, inklusive Release-Gates.
+- [`#255`](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/issues/255) verifizierbare Datensicherung aller 33 Repositories.
+
+### Wo die Governance an sich selbst scheitert
+
+Drei Befunde, die zusammengehören: Der Protection-Audit vom 16.11. findet **erzwungene Gates in nur 4 von 26 Repos**. Am 19.11. wird die **CI-Verifikation ausgesetzt**, seither gibt es keine neuen grünen Nachweise. Und der OAuth-Zugriff der Agenten hat weiterhin keinen `workflow`-Scope, weshalb fertige CI-Patches (u. a. `a-townchain` #117, SCR-0146 mit drei Dateien) nicht angewendet werden können. Die Regeln existieren, ihre Durchsetzung ist der offene Punkt.
+
+### Sicherheit
+
+- **P0-Findings-Register vom 07.11.** mit Reproduktionstests zu Validator, Oracle und Wallet. Status je Befund im Register selbst.
+- **CodeQL, Stand 18.11.:** eigener Code bei 0 Befunden; 58 Befunde liegen ausschließlich im importierten Snapshot `docs/os-docs/**`, der nicht gebaut wird. Der Config-File-Einbindung fehlt weiterhin der Workflow-Scope.
+- **`cargo-audit` rot am 01.12.** in `globus-os`: RUSTSEC-2026-0620, der einzige rote Job von acht.
+
+### Der stille Widerspruch im Profil
+
+Die Organisationsbeschreibung auf GitHub nennt "26 Repositories · 476 Standards". Gemessen sind es 33 Repositories und 534 Standards (507 APPROVED, 27 CANDIDATE). Eine Zeile, die sich in fünf Minuten korrigieren lässt, und ein gutes Beispiel dafür, wie schnell deklarierter und tatsächlicher Stand auseinanderlaufen.
+
+### Was der nächste Eintrag beantworten müsste
+
+Ob die sieben Systeme aus dem 01.12. eine belastbare Landkarte sind oder nur eine weitere Katalogschicht. Ob die 27 CANDIDATE-Standards freigegeben oder zurückgezogen werden. Und ob die CI wieder scharf gestellt wird, denn ohne sie ist jeder weitere grüne Haken eine Behauptung.
+
+<a id="methodik"></a>
+
+## Zahlen und Methodik
+
+Quelle ist die GitHub-API, live abgefragt am 05.12.2026: alle 33 Repositories, deren Commit-Historie (17.983 Roh-Commits), alle Pull Requests und Issues, Releases und die Standards-Registry aus `atc-standards`. Commit-Zahlen sind über SHA dedupliziert und um importierte Historie bereinigt (Commits, die älter sind als das jeweilige Repo). Sie messen Aktivität, nicht Autorschaft: die Subtree-Migrationen vom 08.11. und 14.11. haben über 4.000 fremde Commits in den Monorepo gespült.
+
+Für die Vorgeschichte im Mai 2026 gibt es keine Commits mehr: `a-townchain-os` wurde am 06.09.2026 geleert (AD-018) und am 08.11.2026 neu befüllt, die ältesten erhaltenen Commits datieren auf den 06.07.2026. Belegt sind dort nur das Anlagedatum 17.05., die Issues #1–#19 vom 18./19.05. und der Release-Eintrag `v2.0.0` vom 19.05. (Tag im September gelöscht).
+
+Abgrenzung zu bestehenden Dokumenten:
+
+- `MILESTONES.md` (dieses Repo, Stand 06.07.2026) — Meilenstein-Tabelle MK1–MK15 (5/15 erfüllt), historisch, verweist hierher.
+- `CHANGELOG.md` je Repo — versionsbezogen, kein Org-Verlauf.
+- `docs/audits/` — 61 Audit-Dokumente, Momentaufnahmen mit Messdatum.
+- `atc-standards/change-requests/SCR-*` — 111 Änderungsanträge, Entscheidungen ohne Erzählfluss.
+- `atc-standards/registry/milestones.yaml` — maschinenlesbare Roadmap M1–M8 (ATC-M-001..008).
