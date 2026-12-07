@@ -43,6 +43,9 @@ jobs:
       # wird deshalb bei jedem Lauf neu abgefragt; bereits vermerkte Ereignisse
       # fallen ueber ihre Schluessel im Dokument heraus.
       DIARY_WINDOW_DAYS: "30"
+      # Bis zum 05.12.2026 ist das Tagebuch erzaehlt. Die Automatik setzt danach
+      # an und laesst die bereits geschriebenen Kapitel unangetastet.
+      DIARY_NOT_BEFORE: "2026-12-06"
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
