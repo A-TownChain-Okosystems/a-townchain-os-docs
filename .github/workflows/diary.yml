@@ -100,8 +100,21 @@ jobs:
           if [ -n "$number" ]; then
             gh pr edit "$number" --body "$body" >/dev/null
             echo "PR #$number aktualisiert."
-          else
-            gh pr create --base main --head diary/auto \
-              --title "Tagebuch-Fortschreibung (automatisch)" \
-              --body "$body"
+            exit 0
           fi
+          # Ist die Repository-Einstellung "Allow GitHub Actions to create and
+          # approve pull requests" aus, verweigert GitHub die Anlage. Der Zweig
+          # ist dann trotzdem gepusht und ein Mensch legt den PR mit einem Klick
+          # an. Der Lauf bleibt gruen, weil die Fortschreibung selbst gelungen
+          # ist; die Konfigurationsluecke steht als Warnung im Log.
+          if ! output=$(gh pr create --base main --head diary/auto \
+              --title "Tagebuch-Fortschreibung (automatisch)" --body "$body" 2>&1); then
+            if grep -qi "not permitted to create" <<< "$output"; then
+              echo "::warning::GitHub Actions darf keine Pull Requests anlegen. Zweig diary/auto ist aktualisiert; PR bitte manuell oeffnen oder die Einstellung 'Allow GitHub Actions to create and approve pull requests' aktivieren."
+              echo "$output"
+              exit 0
+            fi
+            echo "$output"
+            exit 1
+          fi
+          echo "$output"
