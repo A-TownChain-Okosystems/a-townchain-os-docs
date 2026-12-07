@@ -25,6 +25,10 @@ REPO = os.environ.get("DIARY_REPO", f"{ORG}/a-townchain-os-docs")
 PATH = os.environ.get("DIARY_PATH", "docs/history/ENTWICKLER-TAGEBUCH.md")
 KEY_PREFIX = "k:"
 WINDOW_DAYS = int(os.environ.get("DIARY_WINDOW_DAYS", "10"))
+# Harte Untergrenze: Ereignisse vor diesem Tag werden nie geschrieben. Sie haelt
+# die automatische Fortschreibung aus den bereits erzaehlten Monatskapiteln
+# heraus, auch wenn das Abfragefenster weiter zurueckreicht.
+NOT_BEFORE = os.environ.get("DIARY_NOT_BEFORE", "")
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 
 START = "<!-- auto-diary:start -->"
@@ -141,7 +145,11 @@ def collect(since: datetime) -> list[dict]:
 
 def render(items: list[dict], document: str) -> list[str]:
     """Baut Zeilen je Tag und Repository. Bereits vermerkte Ereignisse fallen raus."""
-    fresh = [item for item in items if key(item) not in document]
+    fresh = [
+        item
+        for item in items
+        if key(item) not in document and (not NOT_BEFORE or item["date"] >= NOT_BEFORE)
+    ]
     if not fresh:
         return []
 
@@ -229,7 +237,12 @@ def main() -> int:
         print(f"GitHub-Abfrage fehlgeschlagen: {error}", file=sys.stderr)
         return 1
 
-    newest = max((item["date"] for item in items if key(item) not in document), default="")
+    fresh = [
+        item
+        for item in items
+        if key(item) not in document and (not NOT_BEFORE or item["date"] >= NOT_BEFORE)
+    ]
+    newest = max((item["date"] for item in fresh), default="")
     lines = render(items, document)
     if not lines:
         print(f"nichts Neues seit {since.date()} ({len(items)} Ereignisse geprüft)")
