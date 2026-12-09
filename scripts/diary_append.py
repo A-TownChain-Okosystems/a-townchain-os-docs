@@ -80,7 +80,13 @@ def api(path: str) -> dict | list:
 
 
 def collect(since: datetime) -> list[dict]:
-    """Sammelt Ereignisse seit `since`. Jedes Element hat date, repo, kind, url, text."""
+    """Sammelt Ereignisse seit `since`.
+
+    Erhoben werden Commits der Default-Branches, Releases sowie fuenf PR- und
+    Issue-Ereignisse: gemergte PRs, neu erstellte PRs, ohne Merge geschlossene
+    PRs, neu erstellte Issues und geschlossene Issues. Jedes Element hat
+    date, repo, kind, url, text.
+    """
     stamp = since.strftime("%Y-%m-%dT%H:%M:%SZ")
     day = since.strftime("%Y-%m-%d")
     items: list[dict] = []
@@ -124,15 +130,25 @@ def collect(since: datetime) -> list[dict]:
                 }
             )
 
-    for kind, query in (("pull", f"is:pr merged:>={day}"), ("issue", f"is:issue created:>={day}")):
+    searches = (
+        ("pull", f"is:pr merged:>={day}", "closed_at"),
+        ("prc", f"is:pr created:>={day}", "created_at"),
+        ("prx", f"is:pr closed:>={day}", "closed_at"),
+        ("issue", f"is:issue created:>={day}", "created_at"),
+        ("issx", f"is:issue closed:>={day}", "closed_at"),
+    )
+    for kind, query, stamp_field in searches:
         try:
             found = api(f"/search/issues?q=org:{ORG}+{query.replace(' ', '+')}&per_page=100")
         except urllib.error.HTTPError:
             found = {"items": []}
         for entry in found.get("items", []):
+            if kind == "prx" and (entry.get("pull_request") or {}).get("merged_at"):
+                continue
+            when = entry.get(stamp_field) or entry.get("updated_at") or ""
             items.append(
                 {
-                    "date": (entry.get("closed_at") if kind == "pull" else entry.get("created_at"))[:10],
+                    "date": when[:10],
                     "repo": entry["repository_url"].rsplit("/", 1)[-1],
                     "kind": kind,
                     "url": entry["html_url"],
@@ -170,8 +186,23 @@ def render(items: list[dict], document: str) -> list[str]:
             word = "Commit" if len(commits) == 1 else "Commits"
             parts.append(f"{len(commits)} {word}: {shown}{more}")
 
-        for pull in sorted(bucket.get("pull", []), key=lambda entry: entry["id"]):
+        created_pulls = sorted(bucket.get("prc", []), key=lambda entry: int(entry["id"][1:]))
+        if created_pulls:
+            shown = ", ".join(
+                f"[{entry['id']}]({entry['url']}) „{entry['text']}“" for entry in created_pulls[:3]
+            )
+            more = f" und {len(created_pulls) - 3} weitere" if len(created_pulls) > 3 else ""
+            word = "neuer PR" if len(created_pulls) == 1 else "neue PRs"
+            parts.append(f"{len(created_pulls)} {word}: {shown}{more}")
+
+        for pull in sorted(bucket.get("pull", []), key=lambda entry: int(entry["id"][1:])):
             parts.append(f"gemergt [{pull['id']}]({pull['url']}) „{pull['text']}“")
+
+        dropped = sorted(bucket.get("prx", []), key=lambda entry: int(entry["id"][1:]))
+        if dropped:
+            shown = ", ".join(f"[{entry['id']}]({entry['url']})" for entry in dropped[:3])
+            more = f" und {len(dropped) - 3} weitere" if len(dropped) > 3 else ""
+            parts.append(f"verworfen: {shown}{more}")
 
         issues = sorted(bucket.get("issue", []), key=lambda entry: entry["id"])
         if issues:
@@ -181,6 +212,13 @@ def render(items: list[dict], document: str) -> list[str]:
                 parts.append(f"1 neues Issue: {shown}")
             else:
                 parts.append(f"{len(issues)} neue Issues: {shown}{more}")
+
+        closed_issues = sorted(bucket.get("issx", []), key=lambda entry: int(entry["id"][1:]))
+        if closed_issues:
+            shown = ", ".join(f"[{entry['id']}]({entry['url']})" for entry in closed_issues[:3])
+            more = f" und {len(closed_issues) - 3} weitere" if len(closed_issues) > 3 else ""
+            word = "geschlossenes Issue" if len(closed_issues) == 1 else "geschlossene Issues"
+            parts.append(f"{len(closed_issues)} {word}: {shown}{more}")
 
         for release in sorted(bucket.get("release", []), key=lambda entry: entry["id"]):
             parts.append(f"Release [{release['id']}]({release['url']})")
