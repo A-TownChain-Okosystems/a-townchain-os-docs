@@ -47,7 +47,9 @@ jobs:
       # an und laesst die bereits geschriebenen Kapitel unangetastet.
       DIARY_NOT_BEFORE: "2026-12-06"
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # DIARY_TOKEN (fein granuliertes PAT mit pull-requests: write) hat Vorrang;
+          # die Org-Richtlinie verbietet dem eingebauten GITHUB_TOKEN das Anlegen von PRs.
+          GH_TOKEN: ${{ secrets.DIARY_TOKEN || secrets.GITHUB_TOKEN }}
 
     steps:
       - name: Repository auschecken
