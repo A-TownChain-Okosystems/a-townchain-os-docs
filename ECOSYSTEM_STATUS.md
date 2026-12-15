@@ -10,7 +10,7 @@
 |---|---|---|
 | Documentation repository | `A-TownChain-Okosystems/a-townchain-os-docs` | GitHub repository API |
 | Default branch | `main` | Repository metadata |
-| Default-branch HEAD | `2267269263cd07eff69bd2ac4781df5aabcdc923` | `refs/heads/main`, read 2026-12-15 |
+| Default-branch HEAD | `a77d811d733b54b81903d67486f1b9f1ec0609d8` | `refs/heads/main`, read 2026-12-15 |
 | Repository push timestamp | `2026-12-15T13:19:57Z` | Repository metadata |
 | Tracked Git tree blobs | 5,249 | Recursive Git Trees API; `truncated=false` |
 | Normative standards repository | `A-TownChain-Okosystems/atc-standards` | GitHub repository API |
@@ -47,7 +47,7 @@ The former auto-generated snapshot was dated `2026-06-12 06:59 UTC` and identifi
 ## Source references
 
 - Documentation repository: https://github.com/A-TownChain-Okosystems/a-townchain-os-docs
-- Pinned documentation HEAD: https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/2267269263cd07eff69bd2ac4781df5aabcdc923
+- Pinned documentation HEAD: https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/a77d811d733b54b81903d67486f1b9f1ec0609d8
 - Normative standards repository: https://github.com/A-TownChain-Okosystems/atc-standards
 - Pinned standards HEAD: https://github.com/A-TownChain-Okosystems/atc-standards/commit/6b814d8415d4a785016e100caa44a33b1c1509e3
 
