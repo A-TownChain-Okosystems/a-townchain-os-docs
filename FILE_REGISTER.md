@@ -1,8 +1,8 @@
 # 📋 File Register — a-townchain-os-docs
 
-> **Zweck:** Vollständige Liste aller existierenden Dateien.
+> **Zweck:** Historische Pfad-/Zeileninventur; nicht als vollständiges aktuelles Dateiinventar verwenden.
 > **Letzte vollständige Pfad-/Zeileninventur:** 2026-09-07 · **Einträge:** historischer Snapshot
-> **Aktueller Git-Bestand (2026-12-15):** 5.249 Blob-Dateien am `main`-HEAD `2267269263cd07eff69bd2ac4781df5aabcdc923` (Git Trees API, `recursive=1`, `truncated=false`). Die nachfolgende Pfad-/Zeilentabelle wurde nicht neu generiert und ist daher nicht als vollständiges aktuelles Inventar zu verwenden.
+> **Aktueller Git-Bestand (2026-12-15):** 5.249 Git-Tree-Blob-Einträge am `main`-HEAD `a77d811d733b54b81903d67486f1b9f1ec0609d8` (Git Trees API, `recursive=1`, `truncated=false`). Die nachfolgende Pfad-/Zeilentabelle wurde nicht neu generiert und ist daher nicht als vollständiges aktuelles Inventar zu verwenden.
 > **Generatorstatus:** Im Repository wurde kein reproduzierbarer Generator für dieses Root-Register nachgewiesen. Bis Generator und Filterregeln versioniert sind, ist 5.249 ausschließlich die belegte Anzahl der Git-Tree-Blobs; sie ist keine Behauptung über Laufzeitdateien oder Submodule.
 
 | Datei | Zeilen | Typ |
