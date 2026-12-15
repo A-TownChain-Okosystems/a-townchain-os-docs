@@ -11,7 +11,6 @@
 | Documentation repository | `A-TownChain-Okosystems/a-townchain-os-docs` | GitHub repository API |
 | Default branch | `main` | Repository metadata |
 | Default-branch HEAD | `a77d811d733b54b81903d67486f1b9f1ec0609d8` | `refs/heads/main`, read 2026-12-15 |
-| Repository push timestamp | `2026-12-15T13:19:57Z` | Repository metadata |
 | Tracked Git tree blobs | 5,249 | Recursive Git Trees API; `truncated=false` |
 | Normative standards repository | `A-TownChain-Okosystems/atc-standards` | GitHub repository API |
 | Standards default-branch HEAD | `6b814d8415d4a785016e100caa44a33b1c1509e3` | `refs/heads/main`, read 2026-12-15 |
