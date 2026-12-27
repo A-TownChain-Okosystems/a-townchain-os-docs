@@ -1,0 +1,50 @@
+name: AI Studio Validation
+
+on:
+  pull_request:
+    paths:
+      - "aistudio/**"
+      - ".github/workflows/aistudio-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "aistudio/**"
+      - ".github/workflows/aistudio-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aistudio-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: AI Studio install, lint, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: aistudio
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: aistudio/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: TypeScript validation
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
